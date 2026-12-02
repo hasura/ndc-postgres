@@ -557,7 +557,7 @@ pub async fn parse_configuration(
             .map_err(|err| {
                 ParseConfigurationError::IoErrorButStringified(format!(
                     "{}: {}",
-                    &configuration_file.display(),
+                    configuration_file.display(),
                     err
                 ))
             })?;

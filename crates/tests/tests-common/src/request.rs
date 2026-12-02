@@ -107,7 +107,7 @@ async fn run_against_server<Response: for<'a> serde::Deserialize<'a>>(
     let body = match fs::read_to_string(&goldenfile_path).await {
         Ok(body) => body,
         Err(err) => {
-            panic!("Error reading {} : {}", &goldenfile_path, err);
+            panic!("Error reading {goldenfile_path} : {err}");
         }
     };
     make_request(
@@ -132,7 +132,7 @@ async fn make_request<Response: for<'a> serde::Deserialize<'a>>(
     // make the request
     let response = request(client).send().await;
     let status = response.status();
-    let body = response.bytes().await;
+    let body = response.bytes();
 
     // ensure we get a successful response
     assert_eq!(

@@ -27,7 +27,7 @@ pub fn generate(
 ) -> (models::ProcedureName, InsertMutation) {
     let name = format!("v1_insert_{collection_name}").into();
 
-    let description = format!("Insert into the {collection_name} table",);
+    let description = format!("Insert into the {collection_name} table");
 
     let insert_mutation = InsertMutation {
         collection_name: collection_name.clone(),
