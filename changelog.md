@@ -6,6 +6,8 @@
 
 ### Changed
 
+- Upgrade `ndc-sdk-rs` to `v0.9.2` and `ndc-models` and `ndc-test` to `v0.2.16`.
+
 ### Fixed
 
 ## [v3.1.0] - 2025-08-01

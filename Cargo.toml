@@ -31,9 +31,9 @@ similar_names = "allow"
 too_many_lines = "allow"
 
 [workspace.dependencies]
-ndc-models = { git = "https://github.com/hasura/ndc-spec.git", tag = "v0.2.12" }
-ndc-sdk = { git = "https://github.com/hasura/ndc-sdk-rs.git", rev = "v0.9.1" }
-ndc-test = { git = "https://github.com/hasura/ndc-spec.git", tag = "v0.2.12" }
+ndc-models = { git = "https://github.com/hasura/ndc-spec.git", tag = "v0.2.16" }
+ndc-sdk = { git = "https://github.com/hasura/ndc-sdk-rs.git", rev = "v0.9.2" }
+ndc-test = { git = "https://github.com/hasura/ndc-spec.git", tag = "v0.2.16" }
 
 anyhow = "1"
 async-trait = "0.1"
@@ -51,13 +51,13 @@ nonempty = "0.12"
 percent-encoding = "2"
 prometheus = "0.14"
 ref-cast = "1"
-reqwest = "0.12"
-schemars = "0.8"
+reqwest = { version = "0.13", default-features = false }
+schemars = "1"
 serde = "1"
 serde_json = "1"
 serde_yaml = "0.9"
 similar-asserts = "1"
-smol_str = "0.1"
+smol_str = "0.3"
 sqlformat = "0.2"
 sqlx = { version = "0.8", default-features = false, features = [
     "postgres",

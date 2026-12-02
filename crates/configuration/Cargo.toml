@@ -16,7 +16,7 @@ anyhow = { workspace = true }
 # We only use clap for the derive.
 clap = { workspace = true, features = ["derive", "env"] }
 prometheus = {workspace = true }
-schemars = { workspace = true, features = ["smol_str", "preserve_order"] }
+schemars = { workspace = true, features = ["smol_str03", "preserve_order"] }
 serde = { workspace = true }
 serde_json = { workspace = true, features = ["raw_value"] }
 smol_str = { workspace = true }

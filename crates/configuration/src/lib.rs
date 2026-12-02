@@ -66,8 +66,12 @@ pub mod common {
     /// Panics with a human-readable error if the value does not conform, or if the
     /// schema could not be compiled.
     pub fn check_value_conforms_to_schema<T: schemars::JsonSchema>(value: &serde_json::Value) {
-        let schema_json = serde_json::to_value(schemars::schema_for!(T))
-            .expect("the schema could not be converted to JSON");
+        let schema_json = serde_json::to_value(
+            schemars::generate::SchemaSettings::draft07()
+                .into_generator()
+                .into_root_schema_for::<T>(),
+        )
+        .expect("the schema could not be converted to JSON");
         let schema = jsonschema::Validator::options()
             .with_draft(jsonschema::Draft::Draft7)
             .build(&schema_json)

@@ -182,11 +182,11 @@ impl From<NativeQuerySql> for NativeQuerySqlExternal {
 }
 
 impl JsonSchema for NativeQuerySqlEither {
-    fn schema_name() -> String {
-        "NativeQuerySql".to_string()
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "NativeQuerySql".into()
     }
 
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
+    fn json_schema(gen: &mut schemars::SchemaGenerator) -> schemars::Schema {
         NativeQuerySqlExternal::json_schema(gen)
     }
 }
@@ -247,11 +247,11 @@ impl NativeQueryParts {
 }
 
 impl JsonSchema for NativeQueryParts {
-    fn schema_name() -> String {
-        "InlineNativeQuerySql".to_string()
+    fn schema_name() -> std::borrow::Cow<'static, str> {
+        "InlineNativeQuerySql".into()
     }
 
-    fn json_schema(gen: &mut schemars::gen::SchemaGenerator) -> schemars::schema::Schema {
+    fn json_schema(gen: &mut schemars::SchemaGenerator) -> schemars::Schema {
         String::json_schema(gen)
     }
 }
