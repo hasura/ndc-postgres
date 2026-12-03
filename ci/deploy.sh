@@ -38,6 +38,26 @@ function run {
   fi
 }
 
+# Retry the registry request on a transient network error, but fail immediately
+# on permanent errors (for example, invalid credentials or manifests).
+function push_manifest {
+  local image_ref="$1"
+  local attempt status output
+  for attempt in 1 2 3; do
+    if output=$(docker manifest push "$image_ref" 2>&1); then
+      printf '%s\n' "$output"
+      return 0
+    else
+      status=$?
+    fi
+    printf '%s\n' "$output" >&2
+    if (( attempt == 3 )) || [[ "$output" != *'TLS handshake timeout'* ]]; then
+      return "$status"
+    fi
+    sleep "$(( attempt * 5 ))"
+  done
+}
+
 # Assumes that the given ref is a branch name. Sets a tag for a docker image of
 # the form:
 #
@@ -134,7 +154,7 @@ function publish_multi_arch {
            --amend "${image}-x86_64:${tag}"
       
       # push manifest as the main image
-      run docker manifest push "${image}:${tag}"
+      run push_manifest "${image}:${tag}"
     done
 }
 

@@ -158,7 +158,8 @@ async fn execute_query(
 fn build_query_with_params(
     query: &sql::string::SQL,
 ) -> Result<sqlx::query::Query<'_, sqlx::Postgres, sqlx::postgres::PgArguments>, Error> {
-    let initial_query = sqlx::query(&query.sql);
+    // The connector renders the statement separately from the values bound below.
+    let initial_query = sqlx::query(sqlx::AssertSqlSafe(query.sql.as_str()));
     query
         .params
         .iter()

@@ -6,9 +6,21 @@
 
 ### Changed
 
+### Fixed
+
+## [v3.1.1] - 2026-12-03
+
+### Added
+
+### Changed
+
 - Upgrade `ndc-sdk-rs` to `v0.9.2` and `ndc-models` and `ndc-test` to `v0.2.16`.
 
 ### Fixed
+
+- Update SQLx, URL parsing, and zstd dependencies to resolve the vulnerabilities reported by the dependency audit.
+- Retry transient registry network errors when pushing multi-architecture image manifests.
+- Escape embedded double quotes when rendering PostgreSQL identifiers.
 
 ## [v3.1.0] - 2025-08-01
 
@@ -431,7 +443,8 @@ Initial release.
 
 <!-- end -->
 
-[Unreleased]: https://github.com/hasura/ndc-postgres/compare/v3.1.0...HEAD
+[Unreleased]: https://github.com/hasura/ndc-postgres/compare/v3.1.1...HEAD
+[v3.1.1]: https://github.com/hasura/ndc-postgres/releases/tag/v3.1.1
 [v3.1.0]: https://github.com/hasura/ndc-postgres/releases/tag/v3.1.0
 [v3.0.0]: https://github.com/hasura/ndc-postgres/releases/tag/v3.0.0
 [v2.1.1]: https://github.com/hasura/ndc-postgres/releases/tag/v2.1.1

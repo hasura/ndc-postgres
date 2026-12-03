@@ -1,7 +1,7 @@
 [workspace]
 resolver = "2"
 
-package.version = "3.1.0"
+package.version = "3.1.1"
 package.edition = "2021"
 package.license = "Apache-2.0"
 
@@ -59,9 +59,9 @@ serde_yaml = "0.9"
 similar-asserts = "1"
 smol_str = "0.3"
 sqlformat = "0.2"
-sqlx = { version = "0.8", default-features = false, features = [
+sqlx = { version = "0.9.1", default-features = false, features = [
     "postgres",
-    "derive",
+    "macros", # retains PostgreSQL describe() for native operation metadata
 ] }
 tempfile = "3"
 test-each = "0.2"

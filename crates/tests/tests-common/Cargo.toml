@@ -28,7 +28,8 @@ serde_json = { workspace = true, features = ["raw_value"] }
 sqlx = { workspace = true, features = [
     "json",
     "postgres",
-    "runtime-tokio-rustls",
+    "runtime-tokio",
+    "tls-rustls-ring-webpki",
 ] }
 tokio = { workspace = true, features = ["full"] }
 tower = { workspace = true, features = ["util"] }

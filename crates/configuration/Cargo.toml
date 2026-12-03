@@ -20,7 +20,7 @@ schemars = { workspace = true, features = ["smol_str03", "preserve_order"] }
 serde = { workspace = true }
 serde_json = { workspace = true, features = ["raw_value"] }
 smol_str = { workspace = true }
-sqlx = { workspace = true, features = ["json", "postgres", "runtime-tokio-rustls"] }
+sqlx = { workspace = true, features = ["json", "postgres", "runtime-tokio", "tls-rustls-ring-webpki"] }
 thiserror = { workspace = true }
 tokio = { workspace = true, features = ["full"] }
 tracing = { workspace = true }

@@ -16,7 +16,8 @@ pub(crate) async fn execute_statement(
         statement = statement.sql,
         params = ?&statement.params,
     );
-    sqlx::query(&statement.sql)
+    // The statement is rendered by the transaction SQL builder.
+    sqlx::query(sqlx::AssertSqlSafe(statement.sql.as_str()))
         .execute(connection.as_mut())
         .await?;
     Ok(())
