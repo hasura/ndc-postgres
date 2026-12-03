@@ -33,7 +33,7 @@ jobs:
         with:
           repository: hasura/v3-e2e-testing
           path: v3-e2e-testing
-          token: ${{ secrets.HASURA_BOT_TOKEN }}
+          token: ${{ secrets.V3_E2E_TESTING_READONLY_DEPLOY_KEY }}
 
       - name: Cache v3-e2e-testing compilation
         uses: Swatinem/rust-cache@42dc69e1aa15d09112580998cf2ef0119e2e91ae # v2
