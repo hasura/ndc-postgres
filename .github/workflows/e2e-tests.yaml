@@ -28,13 +28,6 @@ jobs:
         with:
           path: ndc-postgres
 
-      - name: Check out v3-engine
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
-        with:
-          repository: hasura/v3-engine
-          path: v3-engine
-          token: ${{ secrets.HASURA_BOT_TOKEN }}
-
       - name: Check out v3-e2e-testing
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
@@ -52,9 +45,14 @@ jobs:
         working-directory: v3-e2e-testing
         run: rustup show
 
-      - name: Build v3-engine
-        working-directory: v3-engine
-        run: nix build .
+      - name: Pull the latest v3-engine image
+        run: |
+          image=ghcr.io/hasura/v3-engine:latest
+          docker pull "$image"
+          docker image inspect --format 'Engine image: {{join .RepoDigests ", "}}' "$image"
+          image_id=$(docker image inspect --format '{{.Id}}' "$image")
+          echo "E2E_ENGINE_IMAGE=$image_id" >> "$GITHUB_ENV"
+          docker run --rm "$image_id" --version
 
       - name: Build ndc-postgres
         working-directory: ndc-postgres
@@ -64,18 +62,27 @@ jobs:
         working-directory: v3-e2e-testing
         env:
           ENGINE_BINARY: >-
-            ${{ github.workspace }}/v3-engine/result/bin/engine
+            ${{ github.workspace }}/ndc-postgres/ci/run-e2e-engine.sh
+          E2E_ENGINE_LABEL: ${{ github.run_id }}-${{ github.run_attempt }}
           NDC_POSTGRES_BINARY: >-
             ${{ github.workspace }}/ndc-postgres/result/bin/ndc-postgres
         run: |
           npm install
-          just start-postgres_v0_2-dependencies start-apollo-subgraph
           trap 'just stop-everything' EXIT
+          just start-postgres_v0_2-dependencies start-apollo-subgraph
           RUST_LOG=DEBUG ./crates/postgres_v0_2/static/run-postgres-tests.sh '.*' "$NDC_POSTGRES_BINARY" "$ENGINE_BINARY"
+
+      - name: Remove any remaining engine containers
+        if: always()
+        env:
+          E2E_ENGINE_LABEL: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          docker ps -aq --filter "label=ndc-postgres.e2e-run=$E2E_ENGINE_LABEL" |
+            xargs -r docker rm -f
 
       - name: Upload logs
         if: always()
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7
         with:
           name: logs
-          path: v3-e2e-testing/crates/postgres/static/logs
+          path: v3-e2e-testing/crates/postgres_v0_2/static/logs
