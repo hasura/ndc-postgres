@@ -1,157 +1,8 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1792674053579,
+  "lastUpdate": 1796308768537,
   "repoUrl": "https://github.com/hasura/ndc-postgres",
   "entries": {
     "Component benchmarks": [
-      {
-        "commit": {
-          "author": {
-            "email": "brandon@codedmart.com",
-            "name": "Brandon Martin",
-            "username": "codedmart"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": false,
-          "id": "6992078f7f4987320955a724497b20cf54d29969",
-          "message": "Fix stack overflow in OR expression processing and add OR-to-IN optimization (#817)\n\n<!-- The PR description should answer 2 (maybe 3) important questions:\n-->\n\n### What\nThis PR addresses a critical stack overflow issue that occurs when\nprocessing large OR expressions in query predicates. The current\nimplementation creates deeply nested left-heavy expression trees that\ncan exhaust the thread stack, causing runtime crashes with errors like:\n```\nthread 'tokio-runtime-worker' has overflowed its stack\nfatal runtime error: stack overflow\n```\nAdditionally, this PR introduces an optimization that converts multiple\nOR expressions with equality comparisons on the same column into more\nefficient IN operations.\n\n<!-- What is this PR trying to accomplish (and why, if it's not\nobvious)? -->\n\n<!-- Consider: do we need to add a changelog entry? -->\n\n### How\n\n#### Stack Overflow Fix:\n\n* Replaced the try_fold approach in OR/AND expression processing with\nbalanced binary tree construction\n* Added fold_or_balanced() and fold_and_balanced() helper functions that\ncreate balanced trees instead of left-heavy chains\n* This prevents deep recursion during SQL generation and evaluation\n\n#### OR-to-IN Optimization:\n\n* Added try_optimize_or_to_in() function that detects patterns like:\n```\n-- Before: \ncolumn = 'value1' OR column = 'value2' OR column = 'value3'\n\n-- After:\ncolumn IN ('value1', 'value2', 'value3')\n```\n* The optimization runs before standard OR processing and only applies\nwhen:\n  * All expressions are binary equality comparisons (_eq)\n  * All comparisons target the same column\n  * All values are scalar (not column references)\n  * There are at least 2 values to optimize\n\n#### Implementation Details:\n\n* Modified translate_expression_with_joins() in filtering.rs to use\nbalanced tree construction\n* Added optimization check at the beginning of OR expression processing\n* Leveraged existing IN operator infrastructure for the optimized\nexpressions\n* Maintained backward compatibility - non-optimizable OR expressions\nfall back to the improved balanced tree approach\n\nThis change significantly improves performance for queries with large OR\npredicates while preventing stack overflow crashes entirely.\n\n<!-- How is it trying to accomplish it (what are the implementation\nsteps)? -->\n\n---------\n\nCo-authored-by: Daniel Harvey <danieljamesharvey@gmail.com>",
-          "timestamp": "2025-08-01T13:12:08Z",
-          "tree_id": "9b35148d0a06240a4779812a246c89b980d862c3",
-          "url": "https://github.com/hasura/ndc-postgres/commit/6992078f7f4987320955a724497b20cf54d29969"
-        },
-        "date": 1754054588673,
-        "tool": "customSmallerIsBetter",
-        "benches": [
-          {
-            "name": "select-by-pk - median",
-            "value": 22.298129,
-            "unit": "ms"
-          },
-          {
-            "name": "select-by-pk - p(95)",
-            "value": 40.703197,
-            "unit": "ms"
-          },
-          {
-            "name": "select-by-pk - connection acquisition time",
-            "value": 13.32474993518586,
-            "unit": "ms"
-          },
-          {
-            "name": "select-by-pk - request time - (query + acquisition)",
-            "value": 5.737657802609274,
-            "unit": "ms"
-          },
-          {
-            "name": "select-by-pk - processing time",
-            "value": 0.0359422989605022,
-            "unit": "ms"
-          },
-          {
-            "name": "select-order-by - median",
-            "value": 66.6234015,
-            "unit": "ms"
-          },
-          {
-            "name": "select-order-by - p(95)",
-            "value": 96.7452842,
-            "unit": "ms"
-          },
-          {
-            "name": "select-order-by - connection acquisition time",
-            "value": 50.498504606924705,
-            "unit": "ms"
-          },
-          {
-            "name": "select-order-by - request time - (query + acquisition)",
-            "value": 1.3280281760285462,
-            "unit": "ms"
-          },
-          {
-            "name": "select-order-by - processing time",
-            "value": 0.05753215329490128,
-            "unit": "ms"
-          },
-          {
-            "name": "select-variables - median",
-            "value": 42.450424,
-            "unit": "ms"
-          },
-          {
-            "name": "select-variables - p(95)",
-            "value": 73.35785224999997,
-            "unit": "ms"
-          },
-          {
-            "name": "select-variables - connection acquisition time",
-            "value": 27.713719850593886,
-            "unit": "ms"
-          },
-          {
-            "name": "select-variables - request time - (query + acquisition)",
-            "value": 6.920033814546269,
-            "unit": "ms"
-          },
-          {
-            "name": "select-variables - processing time",
-            "value": 0.03798342119351138,
-            "unit": "ms"
-          },
-          {
-            "name": "select-where - median",
-            "value": 38.0074735,
-            "unit": "ms"
-          },
-          {
-            "name": "select-where - p(95)",
-            "value": 60.31463479999997,
-            "unit": "ms"
-          },
-          {
-            "name": "select-where - connection acquisition time",
-            "value": 26.36532421898099,
-            "unit": "ms"
-          },
-          {
-            "name": "select-where - request time - (query + acquisition)",
-            "value": 4.053256783510083,
-            "unit": "ms"
-          },
-          {
-            "name": "select-where - processing time",
-            "value": 0.0369593369493744,
-            "unit": "ms"
-          },
-          {
-            "name": "select - median",
-            "value": 36.627241,
-            "unit": "ms"
-          },
-          {
-            "name": "select - p(95)",
-            "value": 57.1915852,
-            "unit": "ms"
-          },
-          {
-            "name": "select - connection acquisition time",
-            "value": 25.11548150652799,
-            "unit": "ms"
-          },
-          {
-            "name": "select - request time - (query + acquisition)",
-            "value": 4.23546928207201,
-            "unit": "ms"
-          },
-          {
-            "name": "select - processing time",
-            "value": 0.0360367119971219,
-            "unit": "ms"
-          }
-        ]
-      },
       {
         "commit": {
           "author": {
@@ -7449,6 +7300,155 @@ window.BENCHMARK_DATA = {
           {
             "name": "select - processing time",
             "value": 0.04417203777250965,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "hgiasac@gmail.com",
+            "name": "Toan Nguyen",
+            "username": "hgiasac"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": false,
+          "id": "05d2ddd3d556404c042d7b2933cf0a0fdc803c5f",
+          "message": "chore(deps): upgrade ndc-sdk-rs to v0.9.2 (#914)\n\n### What\n\nUpgrade `ndc-sdk-rs` from v0.9.1 to\n[v0.9.2](https://github.com/hasura/ndc-sdk-rs/releases/tag/v0.9.2),\nwhich fixes OTLP/HTTP initialization and updates response compression\nmiddleware and dependencies.\n\n### How\n\n- Align `ndc-models` and `ndc-test` with the SDK on NDC Spec v0.2.16. No\nnew connector capabilities are enabled.\n- Migrate schema generation to Schemars 1, keeping Draft 7 for JSON\nschemas and the existing OpenAPI 3 export mode. Align `smol_str` and the\nNDC test client's `reqwest` version with upstream.\n- Pin Rust 1.99.1 to match the SDK release, update the Nix Rust overlay,\nand refresh `Cargo.lock`.\n\n### CI follow-up and patch version\n\n- Bump the connector workspace and changelog to **3.1.1**; this PR does\nnot create a release tag.\n- Update SQLx and the SQLite, URL, and zstd dependencies in the\nlockfile. Preserve the existing PostgreSQL error response text and\nensure embedded double quotes are escaped in SQL identifiers.\n- Retry Docker manifest pushes up to three times specifically on TLS\nhandshake timeouts, without changing publish eligibility or masking\nother failures.\n\n### Validation of `026a8ff`\n\n- Cargo Audit: **0 vulnerabilities**; advisory warnings remain.\n- PostgreSQL 16.4 fixture: **142 passed**; non-database workspace tests:\n**111 passed**, 3 ignored.\n- Strict workspace Clippy, cargo fmt, changelog formatting, and\nsimulated manifest retry cases passed.\n- On the previous head, GitHub lost communication with the PostgreSQL 16\nrunner. The separate cross-repo E2E job did not start tests because\nGitHub rejected its checkout credential for `hasura/v3-engine`; a\nmaintainer needs to repair the CI credential before rerunning that job.\n\n### Published engine for E2E\n\nCI now pulls `ghcr.io/hasura/v3-engine:latest` for every job, logs the\nresolved digest and version, and uses that image for all tests in the\njob. The connector still builds from the PR. The private\n`v3-e2e-testing` checkout remains required. Locally, the published\nversion `v2026.10.05` matched the five-artist pagination snapshot\nthrough the new launcher; workflow lint and container cleanup passed.\n\n[Originating PromptQL\nbot](https://prompt.ql.app/project/hasuraql/promptql-playground/thread/02f720d5-8d6c-44f0-83ad-707e33b6a628)\n\n---------\n\nCo-authored-by: Toan Nguyen <1615675+hgiasac@users.noreply.github.com>",
+          "timestamp": "2026-12-03T14:27:58Z",
+          "tree_id": "ac88268016df642c9a76f0e1b7520af18a61de72",
+          "url": "https://github.com/hasura/ndc-postgres/commit/05d2ddd3d556404c042d7b2933cf0a0fdc803c5f"
+        },
+        "date": 1796308767246,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "select-by-pk - median",
+            "value": 19.763261999999997,
+            "unit": "ms"
+          },
+          {
+            "name": "select-by-pk - p(95)",
+            "value": 39.438305500000006,
+            "unit": "ms"
+          },
+          {
+            "name": "select-by-pk - connection acquisition time",
+            "value": 8.646837402815502,
+            "unit": "ms"
+          },
+          {
+            "name": "select-by-pk - request time - (query + acquisition)",
+            "value": 7.988069087969974,
+            "unit": "ms"
+          },
+          {
+            "name": "select-by-pk - processing time",
+            "value": 0.02496484466439007,
+            "unit": "ms"
+          },
+          {
+            "name": "select-order-by - median",
+            "value": 47.57436,
+            "unit": "ms"
+          },
+          {
+            "name": "select-order-by - p(95)",
+            "value": 86.2403985,
+            "unit": "ms"
+          },
+          {
+            "name": "select-order-by - connection acquisition time",
+            "value": 34.71162484571049,
+            "unit": "ms"
+          },
+          {
+            "name": "select-order-by - request time - (query + acquisition)",
+            "value": 1.0399063930722576,
+            "unit": "ms"
+          },
+          {
+            "name": "select-order-by - processing time",
+            "value": 0.04001077456374117,
+            "unit": "ms"
+          },
+          {
+            "name": "select-variables - median",
+            "value": 34.4703915,
+            "unit": "ms"
+          },
+          {
+            "name": "select-variables - p(95)",
+            "value": 62.72305079999999,
+            "unit": "ms"
+          },
+          {
+            "name": "select-variables - connection acquisition time",
+            "value": 19.276297845609445,
+            "unit": "ms"
+          },
+          {
+            "name": "select-variables - request time - (query + acquisition)",
+            "value": 6.904664841867149,
+            "unit": "ms"
+          },
+          {
+            "name": "select-variables - processing time",
+            "value": 0.03397754327547017,
+            "unit": "ms"
+          },
+          {
+            "name": "select-where - median",
+            "value": 28.916159,
+            "unit": "ms"
+          },
+          {
+            "name": "select-where - p(95)",
+            "value": 48.62305375,
+            "unit": "ms"
+          },
+          {
+            "name": "select-where - connection acquisition time",
+            "value": 16.910394811715918,
+            "unit": "ms"
+          },
+          {
+            "name": "select-where - request time - (query + acquisition)",
+            "value": 4.361454517672833,
+            "unit": "ms"
+          },
+          {
+            "name": "select-where - processing time",
+            "value": 0.026231568775852747,
+            "unit": "ms"
+          },
+          {
+            "name": "select - median",
+            "value": 27.291454,
+            "unit": "ms"
+          },
+          {
+            "name": "select - p(95)",
+            "value": 48.1286083,
+            "unit": "ms"
+          },
+          {
+            "name": "select - connection acquisition time",
+            "value": 15.36599420868139,
+            "unit": "ms"
+          },
+          {
+            "name": "select - request time - (query + acquisition)",
+            "value": 4.74515040859934,
+            "unit": "ms"
+          },
+          {
+            "name": "select - processing time",
+            "value": 0.023965159060886896,
             "unit": "ms"
           }
         ]
