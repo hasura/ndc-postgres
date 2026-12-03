@@ -557,7 +557,7 @@ pub async fn parse_configuration(
             .map_err(|err| {
                 ParseConfigurationError::IoErrorButStringified(format!(
                     "{}: {}",
-                    &configuration_file.display(),
+                    configuration_file.display(),
                     err
                 ))
             })?;
@@ -662,7 +662,9 @@ pub async fn write_parsed_configuration(
         .to_owned()
         .join(CONFIGURATION_JSONSCHEMA_FILENAME);
 
-    let output = schemars::schema_for!(RawConfiguration);
+    let output = schemars::generate::SchemaSettings::draft07()
+        .into_generator()
+        .into_root_schema_for::<RawConfiguration>();
     fs::write(
         &configuration_jsonschema_file_path,
         serde_json::to_string_pretty(&output)

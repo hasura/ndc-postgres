@@ -12,11 +12,11 @@ use crate::version4;
 use crate::version5;
 use crate::VersionTag;
 use query_engine_metadata::metadata;
-use schemars::{gen::SchemaSettings, schema::RootSchema};
+use schemars::{generate::SchemaSettings, Schema};
 use std::collections::BTreeMap;
 use std::path::Path;
 
-pub fn generate_latest_schema() -> RootSchema {
+pub fn generate_latest_schema() -> Schema {
     SchemaSettings::openapi3()
         .into_generator()
         .into_root_schema_for::<version4::ParsedConfiguration>()

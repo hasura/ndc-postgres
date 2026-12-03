@@ -15,17 +15,31 @@ pub fn execution_error_to_response(error: query_engine_execution::error::Error) 
             QueryError::NotSupported(_) => {
                 connector::QueryError::new_unsupported_operation(&query_error.to_string()).into()
             }
-            QueryError::DBError(_) => {
-                connector::QueryError::new_unprocessable_content(&query_error.to_string()).into()
+            QueryError::DBError(error) => {
+                connector::QueryError::new_unprocessable_content(&database_error_message(error))
+                    .into()
             }
-            QueryError::DBConstraintError(_) | QueryError::MutationConstraintFailed => {
+            QueryError::DBConstraintError(error) => {
+                connector::MutationError::new_constraint_not_met(&database_error_message(error))
+                    .into()
+            }
+            QueryError::MutationConstraintFailed => {
                 connector::MutationError::new_constraint_not_met(&query_error.to_string()).into()
             }
         },
-        Error::DB(_) => {
-            ErrorResponse::new_internal_with_details(serde_json::Value::String(error.to_string()))
-        }
+        Error::DB(error) => ErrorResponse::new_internal_with_details(serde_json::Value::String(
+            database_error_message(&error),
+        )),
     }
+}
+
+// Preserve the connector's existing error text without exposing PostgreSQL source-line numbers,
+// which SQLx 0.9 appends to Display and which can change between server releases.
+fn database_error_message(error: &sqlx::Error) -> String {
+    error.as_database_error().map_or_else(
+        || error.to_string(),
+        |error| format!("error returned from database: {}", error.message()),
+    )
 }
 
 /// Convert an error from [query_engine_translation] to [connector::QueryError].

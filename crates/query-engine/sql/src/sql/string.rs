@@ -44,9 +44,13 @@ impl SQL {
     /// Append a SQL identifier like a column or a table name, which will be
     /// inserted surrounded by quotes.
     pub fn append_identifier(&mut self, sql: &str) {
-        // todo: sanitize
         self.sql.push('"');
-        self.sql.push_str(sql);
+        for ch in sql.chars() {
+            if ch == '"' {
+                self.sql.push('"');
+            }
+            self.sql.push(ch);
+        }
         self.sql.push('"');
     }
 
@@ -79,5 +83,17 @@ impl SQL {
     /// Append a literal number of type f64.
     pub fn append_f64(&mut self, sql: f64) {
         self.sql.push_str(&sql.to_string());
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::SQL;
+
+    #[test]
+    fn quotes_identifiers_with_embedded_double_quotes() {
+        let mut sql = SQL::new();
+        sql.append_identifier("Artist \"Name\"");
+        assert_eq!(sql.sql, "\"Artist \"\"Name\"\"\"");
     }
 }

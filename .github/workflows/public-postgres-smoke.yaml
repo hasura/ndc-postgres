@@ -1,0 +1,32 @@
+name: Postgres public smoke test
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  public_postgres_smoke:
+    name: Public Postgres smoke (latest engine)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out ndc-postgres
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - name: Install protoc
+        uses: arduino/setup-protoc@c65c819552d16ad3c9b72d9dfd5ba5237b9c906b # v3
+        with:
+          version: "25.x"
+          repo-token: ${{ github.token }}
+
+      - name: Build the connector and CLI
+        run: cargo build --locked --bin ndc-postgres --bin ndc-postgres-cli
+
+      - name: Run the public smoke test
+        run: bash ci/public-postgres-smoke.sh ./target/debug

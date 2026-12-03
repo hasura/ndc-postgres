@@ -218,7 +218,8 @@ fn build_query_with_params<'a>(
     query: &'a sql::string::SQL,
     variables: Option<&'a [BTreeMap<models::VariableName, serde_json::Value>]>,
 ) -> Result<sqlx::query::Query<'a, sqlx::Postgres, sqlx::postgres::PgArguments>, Error> {
-    let initial_query = sqlx::query(&query.sql);
+    // The connector renders the statement separately from the values bound below.
+    let initial_query = sqlx::query(sqlx::AssertSqlSafe(query.sql.as_str()));
     query
         .params
         .iter()

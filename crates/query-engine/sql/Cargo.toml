@@ -10,6 +10,6 @@ workspace = true
 [dependencies]
 ndc-models = { workspace = true }
 
-schemars = { workspace = true, features = ["smol_str", "preserve_order"] }
+schemars = { workspace = true, features = ["smol_str03", "preserve_order"] }
 serde = { workspace = true }
 serde_json = { workspace = true }

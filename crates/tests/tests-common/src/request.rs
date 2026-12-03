@@ -107,7 +107,7 @@ async fn run_against_server<Response: for<'a> serde::Deserialize<'a>>(
     let body = match fs::read_to_string(&goldenfile_path).await {
         Ok(body) => body,
         Err(err) => {
-            panic!("Error reading {} : {}", &goldenfile_path, err);
+            panic!("Error reading {goldenfile_path} : {err}");
         }
     };
     make_request(
@@ -132,7 +132,7 @@ async fn make_request<Response: for<'a> serde::Deserialize<'a>>(
     // make the request
     let response = request(client).send().await;
     let status = response.status();
-    let body = response.bytes().await;
+    let body = response.bytes();
 
     // ensure we get a successful response
     assert_eq!(
@@ -159,9 +159,12 @@ async fn make_request<Response: for<'a> serde::Deserialize<'a>>(
 #[ignore = "turn on when needed"]
 #[test]
 fn generate_query_request_schema() {
-    let query_schema =
-        serde_json::to_string_pretty(&schemars::schema_for!(ndc_sdk::models::QueryRequest))
-            .expect("Should serialize query schema to json");
+    let query_schema = serde_json::to_string_pretty(
+        &schemars::generate::SchemaSettings::draft07()
+            .into_generator()
+            .into_root_schema_for::<ndc_sdk::models::QueryRequest>(),
+    )
+    .expect("Should serialize query schema to json");
     std::fs::write("../../../static/query.schema.json", query_schema)
         .expect("Should be able to write out schema file");
 }
@@ -170,9 +173,12 @@ fn generate_query_request_schema() {
 #[ignore = "turn on when needed"]
 #[test]
 fn generate_mutation_request_schema() {
-    let mutation_schema =
-        serde_json::to_string_pretty(&schemars::schema_for!(ndc_sdk::models::MutationRequest))
-            .expect("Should serialize mutation schema to json");
+    let mutation_schema = serde_json::to_string_pretty(
+        &schemars::generate::SchemaSettings::draft07()
+            .into_generator()
+            .into_root_schema_for::<ndc_sdk::models::MutationRequest>(),
+    )
+    .expect("Should serialize mutation schema to json");
     std::fs::write("../../../static/mutation.schema.json", mutation_schema)
         .expect("Should be able to write out schema file");
 }
@@ -182,9 +188,11 @@ fn generate_mutation_request_schema() {
 #[ignore = "turn on when needed"]
 #[test]
 fn generate_configuration_schema() {
-    let configuration_schema = serde_json::to_string_pretty(&schemars::schema_for!(
-        ndc_postgres_configuration::version5::ParsedConfiguration
-    ))
+    let configuration_schema = serde_json::to_string_pretty(
+        &schemars::generate::SchemaSettings::draft07()
+            .into_generator()
+            .into_root_schema_for::<ndc_postgres_configuration::version5::ParsedConfiguration>(),
+    )
     .expect("Should serialize configuration schema to json");
     std::fs::write(
         "../../../static/configuration.schema.json",

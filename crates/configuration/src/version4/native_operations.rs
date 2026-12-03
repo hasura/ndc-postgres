@@ -8,6 +8,7 @@ use query_engine_sql::sql;
 use ndc_models as models;
 use sqlx::Connection;
 use sqlx::Executor;
+use sqlx::SqlSafeStr;
 use sqlx::{Column, PgConnection};
 
 use super::metadata;
@@ -37,8 +38,10 @@ pub async fn create(
     // Read the SQL file and parse it.
     let sql = super::metadata::parse_native_query(operation_file_contents).to_sql();
 
-    // Prepare the SQL against the DB.
-    let result = connection.describe(&sql.sql).await?;
+    // Describe configuration-author-supplied SQL without executing it.
+    let result = connection
+        .describe(sqlx::AssertSqlSafe(sql.sql).into_sql_str())
+        .await?;
 
     // Extract the arguments and columns information into data structures.
     let mut arguments_to_oids = std::collections::BTreeMap::new();

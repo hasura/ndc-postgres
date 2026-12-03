@@ -30,8 +30,8 @@ fn get_non_compound_uniqueness_constraints(
     table_info
         .uniqueness_constraints
         .0
-        .iter()
-        .filter_map(|(_constraint_name, constraint_set)| {
+        .values()
+        .filter_map(|constraint_set| {
             if constraint_set.0.len() == 1 {
                 constraint_set.0.first_key_value().map(|c| c.1).cloned()
             } else {

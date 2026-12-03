@@ -58,9 +58,9 @@ async fn execute_mutations(
 
     // this buffer represents the JSON response
     let mut buffer = BytesMut::new();
-    buffer.put(&[b'{'][..]); // we start by opening an object
+    buffer.put_u8(b'{'); // we start by opening an object
     buffer.put(&b"\"operation_results\":"[..]); // specify the key for MutationResponse
-    buffer.put(&[b'['][..]); // open the responses array
+    buffer.put_u8(b'['); // open the responses array
 
     // iterate over mutations
     let mut i = plan.query.0.iter();
@@ -74,7 +74,7 @@ async fn execute_mutations(
 
         execute_query(connection, database_info, &mutation_sql, &mut buffer).await?;
         for mutation in i {
-            buffer.put(&[b','][..]); // each result, except the first, is prefixed by a ','
+            buffer.put_u8(b','); // each result, except the first, is prefixed by a ','
 
             let mutation_sql = mutation.query_sql();
 
@@ -87,8 +87,8 @@ async fn execute_mutations(
         }
     }
 
-    buffer.put(&[b']'][..]); // we end by closing the array
-    buffer.put(&[b'}'][..]); // and then the object
+    buffer.put_u8(b']'); // we end by closing the array
+    buffer.put_u8(b'}'); // and then the object
 
     for statement in plan.post {
         execute_statement(connection, &statement).await?;
@@ -158,7 +158,8 @@ async fn execute_query(
 fn build_query_with_params(
     query: &sql::string::SQL,
 ) -> Result<sqlx::query::Query<'_, sqlx::Postgres, sqlx::postgres::PgArguments>, Error> {
-    let initial_query = sqlx::query(&query.sql);
+    // The connector renders the statement separately from the values bound below.
+    let initial_query = sqlx::query(sqlx::AssertSqlSafe(query.sql.as_str()));
     query
         .params
         .iter()

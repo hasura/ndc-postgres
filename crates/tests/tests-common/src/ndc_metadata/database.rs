@@ -20,10 +20,14 @@ pub async fn create_fresh_database(connection_uri: &str) -> (String, String) {
 async fn create_database_copy(connection_uri: &str, new_db_name: &str) -> String {
     let mut connection = PgConnection::connect(connection_uri).await.unwrap();
 
+    let quoted_db_name = new_db_name.replace('"', "\"\"");
     let create_db_sql =
-        format!("CREATE DATABASE \"{new_db_name}\" WITH TEMPLATE chinook_template;");
+        format!("CREATE DATABASE \"{quoted_db_name}\" WITH TEMPLATE chinook_template;");
 
-    connection.execute(create_db_sql.as_str()).await.unwrap();
+    connection
+        .execute(sqlx::raw_sql(sqlx::AssertSqlSafe(create_db_sql)))
+        .await
+        .unwrap();
 
     replace_database_name(connection_uri, new_db_name)
 }
@@ -32,10 +36,13 @@ async fn create_database_copy(connection_uri: &str, new_db_name: &str) -> String
 pub async fn drop_database(connection_uri: &str, db_name: &str) -> sqlx::Result<()> {
     let mut connection = PgConnection::connect(connection_uri).await?;
 
+    let db_name = db_name.replace('"', "\"\"");
     let drop_db_sql = format!("DROP DATABASE IF EXISTS \"{db_name}\" WITH (FORCE)");
 
     // we don't mind if this fails
-    connection.execute(drop_db_sql.as_str()).await?;
+    connection
+        .execute(sqlx::raw_sql(sqlx::AssertSqlSafe(drop_db_sql)))
+        .await?;
     Ok(())
 }
 

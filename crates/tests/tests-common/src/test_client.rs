@@ -81,8 +81,7 @@ impl TestResponse {
         self.status
     }
 
-    #[allow(clippy::unused_async)]
-    pub async fn bytes(self) -> Bytes {
+    pub fn bytes(self) -> Bytes {
         self.body
     }
 }
