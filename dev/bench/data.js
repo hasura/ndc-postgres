@@ -1,157 +1,8 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796308768537,
+  "lastUpdate": 1797727879171,
   "repoUrl": "https://github.com/hasura/ndc-postgres",
   "entries": {
     "Component benchmarks": [
-      {
-        "commit": {
-          "author": {
-            "email": "49699333+dependabot[bot]@users.noreply.github.com",
-            "name": "dependabot[bot]",
-            "username": "dependabot[bot]"
-          },
-          "committer": {
-            "email": "noreply@github.com",
-            "name": "GitHub",
-            "username": "web-flow"
-          },
-          "distinct": false,
-          "id": "dedc6c241a302e82d883439a2762e3190bec98d8",
-          "message": "chore(deps): Bump serde_json from 1.0.140 to 1.0.141 (#816)\n\nBumps [serde_json](https://github.com/serde-rs/json) from 1.0.140 to\n1.0.141.\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a\nhref=\"https://github.com/serde-rs/json/releases\">serde_json's\nreleases</a>.</em></p>\n<blockquote>\n<h2>v1.0.141</h2>\n<ul>\n<li>Optimize string escaping during serialization (<a\nhref=\"https://redirect.github.com/serde-rs/json/issues/1273\">#1273</a>,\nthanks <a\nhref=\"https://github.com/conradludgate\"><code>@​conradludgate</code></a>)</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a\nhref=\"https://github.com/serde-rs/json/commit/6843c3660ec3394b15da016902e001f8381dfe92\"><code>6843c36</code></a>\nRelease 1.0.141</li>\n<li><a\nhref=\"https://github.com/serde-rs/json/commit/6e2c21063a477122dd5dd4a55a6d8494e6bc7921\"><code>6e2c210</code></a>\nTouch up PR 1273</li>\n<li><a\nhref=\"https://github.com/serde-rs/json/commit/623d9b47cfc1f3e1a596f31ef9e56c6aa249b1b6\"><code>623d9b4</code></a>\nMerge pull request <a\nhref=\"https://redirect.github.com/serde-rs/json/issues/1273\">#1273</a>\nfrom conradludgate/optimise-string-escaping</li>\n<li><a\nhref=\"https://github.com/serde-rs/json/commit/de70b7db1fe8783a6e18fe997470a550c376abb0\"><code>de70b7d</code></a>\nuse unreachable_unchecked for escape table. use a second match to\nroundtrip E...</li>\n<li><a\nhref=\"https://github.com/serde-rs/json/commit/f2d940dd54d82235eb6f5b276f03eaeba058f06c\"><code>f2d940d</code></a>\nreplace start index with bytes slice reference</li>\n<li><a\nhref=\"https://github.com/serde-rs/json/commit/cd55b5a0ff5f88f1aeb7a77c1befc9ddb3205201\"><code>cd55b5a</code></a>\nIgnore mismatched_lifetime_syntaxes lint</li>\n<li><a\nhref=\"https://github.com/serde-rs/json/commit/c1826ebcccb1a520389c6b78ad3da15db279220d\"><code>c1826eb</code></a>\nPin nightly toolchain used for miri job</li>\n<li><a\nhref=\"https://github.com/serde-rs/json/commit/8a56cfa6d0a93c39ee4ef07d431de0748eed9028\"><code>8a56cfa</code></a>\nMerge pull request <a\nhref=\"https://redirect.github.com/serde-rs/json/issues/1248\">#1248</a>\nfrom jimmycathy/master</li>\n<li><a\nhref=\"https://github.com/serde-rs/json/commit/af3d80de56bc9bb06def76badbd0ef1abd43ca7c\"><code>af3d80d</code></a>\nchore: fix typo</li>\n<li>See full diff in <a\nhref=\"https://github.com/serde-rs/json/compare/v1.0.140...v1.0.141\">compare\nview</a></li>\n</ul>\n</details>\n<br />\n\n\n[![Dependabot compatibility\nscore](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=serde_json&package-manager=cargo&previous-version=1.0.140&new-version=1.0.141)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)\n\nDependabot will resolve any conflicts with this PR as long as you don't\nalter it yourself. You can also trigger a rebase manually by commenting\n`@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n- `@dependabot rebase` will rebase this PR\n- `@dependabot recreate` will recreate this PR, overwriting any edits\nthat have been made to it\n- `@dependabot merge` will merge this PR after your CI passes on it\n- `@dependabot squash and merge` will squash and merge this PR after\nyour CI passes on it\n- `@dependabot cancel merge` will cancel a previously requested merge\nand block automerging\n- `@dependabot reopen` will reopen this PR if it is closed\n- `@dependabot close` will close this PR and stop Dependabot recreating\nit. You can achieve the same result by closing it manually\n- `@dependabot show <dependency name> ignore conditions` will show all\nof the ignore conditions of the specified dependency\n- `@dependabot ignore this major version` will close this PR and stop\nDependabot creating any more for this major version (unless you reopen\nthe PR or upgrade to it yourself)\n- `@dependabot ignore this minor version` will close this PR and stop\nDependabot creating any more for this minor version (unless you reopen\nthe PR or upgrade to it yourself)\n- `@dependabot ignore this dependency` will close this PR and stop\nDependabot creating any more for this dependency (unless you reopen the\nPR or upgrade to it yourself)\n\n\n</details>\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
-          "timestamp": "2025-08-01T13:15:48Z",
-          "tree_id": "d2debf20dc52c713583b9ffc95830709d985b655",
-          "url": "https://github.com/hasura/ndc-postgres/commit/dedc6c241a302e82d883439a2762e3190bec98d8"
-        },
-        "date": 1754055206554,
-        "tool": "customSmallerIsBetter",
-        "benches": [
-          {
-            "name": "select-by-pk - median",
-            "value": 23.134956,
-            "unit": "ms"
-          },
-          {
-            "name": "select-by-pk - p(95)",
-            "value": 40.486038400000005,
-            "unit": "ms"
-          },
-          {
-            "name": "select-by-pk - connection acquisition time",
-            "value": 13.90520521131951,
-            "unit": "ms"
-          },
-          {
-            "name": "select-by-pk - request time - (query + acquisition)",
-            "value": 5.6810788893546675,
-            "unit": "ms"
-          },
-          {
-            "name": "select-by-pk - processing time",
-            "value": 0.03763202898028173,
-            "unit": "ms"
-          },
-          {
-            "name": "select-order-by - median",
-            "value": 67.082297,
-            "unit": "ms"
-          },
-          {
-            "name": "select-order-by - p(95)",
-            "value": 96.320271,
-            "unit": "ms"
-          },
-          {
-            "name": "select-order-by - connection acquisition time",
-            "value": 51.23858538026784,
-            "unit": "ms"
-          },
-          {
-            "name": "select-order-by - request time - (query + acquisition)",
-            "value": 1.321639725475059,
-            "unit": "ms"
-          },
-          {
-            "name": "select-order-by - processing time",
-            "value": 0.05944922340638806,
-            "unit": "ms"
-          },
-          {
-            "name": "select-variables - median",
-            "value": 43.1539885,
-            "unit": "ms"
-          },
-          {
-            "name": "select-variables - p(95)",
-            "value": 72.25354300000001,
-            "unit": "ms"
-          },
-          {
-            "name": "select-variables - connection acquisition time",
-            "value": 28.178345168497245,
-            "unit": "ms"
-          },
-          {
-            "name": "select-variables - request time - (query + acquisition)",
-            "value": 6.7139392638657895,
-            "unit": "ms"
-          },
-          {
-            "name": "select-variables - processing time",
-            "value": 0.04323470108002929,
-            "unit": "ms"
-          },
-          {
-            "name": "select-where - median",
-            "value": 38.914512,
-            "unit": "ms"
-          },
-          {
-            "name": "select-where - p(95)",
-            "value": 61.08652399999993,
-            "unit": "ms"
-          },
-          {
-            "name": "select-where - connection acquisition time",
-            "value": 27.15182786644967,
-            "unit": "ms"
-          },
-          {
-            "name": "select-where - request time - (query + acquisition)",
-            "value": 4.414673892054477,
-            "unit": "ms"
-          },
-          {
-            "name": "select-where - processing time",
-            "value": 0.04277753976798581,
-            "unit": "ms"
-          },
-          {
-            "name": "select - median",
-            "value": 37.895403,
-            "unit": "ms"
-          },
-          {
-            "name": "select - p(95)",
-            "value": 58.2780804,
-            "unit": "ms"
-          },
-          {
-            "name": "select - connection acquisition time",
-            "value": 26.564337194347537,
-            "unit": "ms"
-          },
-          {
-            "name": "select - request time - (query + acquisition)",
-            "value": 3.9782201093606844,
-            "unit": "ms"
-          },
-          {
-            "name": "select - processing time",
-            "value": 0.04131016560456003,
-            "unit": "ms"
-          }
-        ]
-      },
       {
         "commit": {
           "author": {
@@ -7449,6 +7300,155 @@ window.BENCHMARK_DATA = {
           {
             "name": "select - processing time",
             "value": 0.023965159060886896,
+            "unit": "ms"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "shahidhkmuhammed@gmail.com",
+            "name": "Shahidh K Muhammed",
+            "username": "shahidhk"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "9f6f6588ec59883dd45db9031be4387d1d5f2cf6",
+          "message": "chore: migrate CODEOWNERS to consolidated GitHub teams (#915)\n\nReplaces legacy GitHub team references in CODEOWNERS as part of the\nGitHub team consolidation (Phase A → Phase B):\n\n- `@hasura/engine` → `@hasura/engineering`\n\nMerging this PR unblocks deleting the legacy CODEOWNERS teams in Phase\nB.",
+          "timestamp": "2026-12-19T16:48:28-08:00",
+          "tree_id": "2b3db5a15f931a16ab3319e356dbd716e383fa15",
+          "url": "https://github.com/hasura/ndc-postgres/commit/9f6f6588ec59883dd45db9031be4387d1d5f2cf6"
+        },
+        "date": 1797727877915,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "select-by-pk - median",
+            "value": 17.434495,
+            "unit": "ms"
+          },
+          {
+            "name": "select-by-pk - p(95)",
+            "value": 33.993690399999984,
+            "unit": "ms"
+          },
+          {
+            "name": "select-by-pk - connection acquisition time",
+            "value": 7.566535682473403,
+            "unit": "ms"
+          },
+          {
+            "name": "select-by-pk - request time - (query + acquisition)",
+            "value": 7.008461847795242,
+            "unit": "ms"
+          },
+          {
+            "name": "select-by-pk - processing time",
+            "value": 0.022388273782511077,
+            "unit": "ms"
+          },
+          {
+            "name": "select-order-by - median",
+            "value": 46.701073,
+            "unit": "ms"
+          },
+          {
+            "name": "select-order-by - p(95)",
+            "value": 72.85565354999999,
+            "unit": "ms"
+          },
+          {
+            "name": "select-order-by - connection acquisition time",
+            "value": 32.42917970112878,
+            "unit": "ms"
+          },
+          {
+            "name": "select-order-by - request time - (query + acquisition)",
+            "value": 1.3177308946001318,
+            "unit": "ms"
+          },
+          {
+            "name": "select-order-by - processing time",
+            "value": 0.043301955473927345,
+            "unit": "ms"
+          },
+          {
+            "name": "select-variables - median",
+            "value": 34.988141,
+            "unit": "ms"
+          },
+          {
+            "name": "select-variables - p(95)",
+            "value": 61.3741942,
+            "unit": "ms"
+          },
+          {
+            "name": "select-variables - connection acquisition time",
+            "value": 20.30138113298924,
+            "unit": "ms"
+          },
+          {
+            "name": "select-variables - request time - (query + acquisition)",
+            "value": 5.866838357679942,
+            "unit": "ms"
+          },
+          {
+            "name": "select-variables - processing time",
+            "value": 0.03193172343769026,
+            "unit": "ms"
+          },
+          {
+            "name": "select-where - median",
+            "value": 28.810864000000002,
+            "unit": "ms"
+          },
+          {
+            "name": "select-where - p(95)",
+            "value": 49.31948979999999,
+            "unit": "ms"
+          },
+          {
+            "name": "select-where - connection acquisition time",
+            "value": 16.183957511248373,
+            "unit": "ms"
+          },
+          {
+            "name": "select-where - request time - (query + acquisition)",
+            "value": 4.77111851180171,
+            "unit": "ms"
+          },
+          {
+            "name": "select-where - processing time",
+            "value": 0.026132639344763047,
+            "unit": "ms"
+          },
+          {
+            "name": "select - median",
+            "value": 26.642468,
+            "unit": "ms"
+          },
+          {
+            "name": "select - p(95)",
+            "value": 44.260946,
+            "unit": "ms"
+          },
+          {
+            "name": "select - connection acquisition time",
+            "value": 15.418205613048936,
+            "unit": "ms"
+          },
+          {
+            "name": "select - request time - (query + acquisition)",
+            "value": 3.9971730508435073,
+            "unit": "ms"
+          },
+          {
+            "name": "select - processing time",
+            "value": 0.0249408454240584,
             "unit": "ms"
           }
         ]
